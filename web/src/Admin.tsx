@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { api } from './api';
 import { money, day } from './util';
+import StudentList from './StudentList';
 
 type Line = { name: string; amount: string };
 
@@ -160,18 +161,7 @@ export default function Admin({ role }: { role: string }) {
               <button>Save student</button>
             </form>
           )}
-          {students.length === 0 ? (
-            <p className="empty">No students yet</p>
-          ) : (
-            students.map((s) => (
-              <div className="item" key={s.id}>
-                <div className="row">
-                  <b>{s.firstName} {s.lastName}</b>
-                  <small>{className(s.classId)}</small>
-                </div>
-              </div>
-            ))
-          )}
+          <StudentList students={students} classes={classes} canEdit={role === 'school_admin'} reload={load} />
         </>
       )}
 

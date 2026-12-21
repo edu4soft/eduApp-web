@@ -27,7 +27,7 @@ export default function Home() {
       {!me && !error && <p>Loading...</p>}
       {me?.role === 'parent' && <Parent />}
       {me?.role === 'teacher' && <Teacher />}
-      {staff && me.role === 'school_admin' && (
+      {me?.role === 'school_admin' && (
         <div className="tabs">
           <button className={view === 'office' ? 'on' : ''} onClick={() => setView('office')}>Office</button>
           <button className={view === 'class' ? 'on' : ''} onClick={() => setView('class')}>Classroom</button>

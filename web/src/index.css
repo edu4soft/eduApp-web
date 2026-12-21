@@ -29,3 +29,5 @@ button.ghost { background: #e5e9f2; color: #1b1f2a; }
 .row2 { display: flex; gap: 8px; }
 .row2 input { flex: 1; min-width: 0; }
 .stack { display: flex; flex-direction: column; gap: 8px; }
+button.danger { background: #fee2e2; color: #991b1b; }
+.row2 button { flex: 1; }
