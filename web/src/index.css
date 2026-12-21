@@ -7,3 +7,18 @@ input { padding: 12px; font-size: 16px; border: 1px solid #c9cfdb; border-radius
 button { padding: 12px; font-size: 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; }
 button:disabled { opacity: .6; }
 .error { color: #b91c1c; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px; }
+button.small { padding: 6px 12px; font-size: 14px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.tabs button { flex: 1; background: #e5e9f2; color: #1b1f2a; }
+.tabs button.on { background: #2563eb; color: #fff; }
+.item { background: #fff; padding: 14px; border-radius: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.item.unread { border-left: 4px solid #2563eb; }
+.row { display: flex; justify-content: space-between; }
+small { color: #667; }
+.empty { text-align: center; color: #667; margin-top: 30px; }
+.tag { padding: 2px 10px; border-radius: 99px; font-size: 13px; background: #e5e9f2; }
+.tag.paid { background: #d1fae5; color: #065f46; }
+.tag.partial { background: #fef3c7; color: #92400e; }
+.tag.unpaid { background: #e0e7ff; color: #3730a3; }
+.tag.overdue { background: #fee2e2; color: #991b1b; }
