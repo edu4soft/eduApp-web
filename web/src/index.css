@@ -22,3 +22,10 @@ small { color: #667; }
 .tag.partial { background: #fef3c7; color: #92400e; }
 .tag.unpaid { background: #e0e7ff; color: #3730a3; }
 .tag.overdue { background: #fee2e2; color: #991b1b; }
+select { padding: 12px; font-size: 16px; border: 1px solid #c9cfdb; border-radius: 8px; background: #fff; }
+.ok { color: #065f46; margin-bottom: 8px; }
+button.wide { width: 100%; margin-bottom: 12px; }
+button.ghost { background: #e5e9f2; color: #1b1f2a; }
+.row2 { display: flex; gap: 8px; }
+.row2 input { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
