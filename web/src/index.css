@@ -38,3 +38,19 @@ th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #e5e9f2; }
   body { background: #fff; }
   .item { box-shadow: none; }
 }
+.scroll { overflow-x: auto; }
+.head { display: flex; align-items: center; gap: 12px; justify-content: center; text-align: center; }
+.logo { max-height: 70px; max-width: 90px; }
+.sign { display: flex; justify-content: space-between; gap: 24px; margin-top: 24px; }
+.sign > div { flex: 1; text-align: center; font-size: 13px; }
+.sign img { max-height: 50px; display: block; margin: 0 auto; }
+.line { border-top: 1px solid #333; margin-bottom: 4px; min-height: 1px; }
+textarea { padding: 10px; font-size: 15px; border: 1px solid #c9cfdb; border-radius: 8px; font-family: inherit; }
+@page { size: A4; margin: 12mm; }
+@media print {
+  #root { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .sheet { box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+  .scroll { overflow: visible !important; }
+  table { font-size: 12px; }
+  img { max-width: 100%; }
+}

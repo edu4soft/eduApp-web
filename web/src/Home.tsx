@@ -6,12 +6,13 @@ import Parent from './Parent';
 import Admin from './Admin';
 import Teacher from './Teacher';
 import Reports from './Reports';
+import Setup from './Setup';
 
 export default function Home() {
   const [me, setMe] = useState<any>(null);
   const [error, setError] = useState('');
   const [view, setView] = useState<'office' | 'class'>('office');
-  const [section, setSection] = useState<'main' | 'reports'>('main');
+  const [section, setSection] = useState<'main' | 'reports' | 'setup'>('main');
 
   useEffect(() => {
     api('/me').then(setMe).catch((e) => setError(e.message));
@@ -31,9 +32,13 @@ export default function Home() {
         <div className="tabs noprint">
           <button className={section === 'main' ? 'on' : ''} onClick={() => setSection('main')}>Home</button>
           <button className={section === 'reports' ? 'on' : ''} onClick={() => setSection('reports')}>Reports</button>
+          {me.role === 'school_admin' && (
+            <button className={section === 'setup' ? 'on' : ''} onClick={() => setSection('setup')}>Setup</button>
+          )}
         </div>
       )}
-      {section === 'reports' && me && <Reports />}
+      {section === 'reports' && me && <Reports role={me.role} />}
+      {section === 'setup' && me?.role === 'school_admin' && <Setup />}
       {section === 'main' && (
         <>
           {me?.role === 'parent' && <Parent />}
