@@ -31,3 +31,10 @@ button.ghost { background: #e5e9f2; color: #1b1f2a; }
 .stack { display: flex; flex-direction: column; gap: 8px; }
 button.danger { background: #fee2e2; color: #991b1b; }
 .row2 button { flex: 1; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #e5e9f2; }
+@media print {
+  .noprint { display: none !important; }
+  body { background: #fff; }
+  .item { box-shadow: none; }
+}
