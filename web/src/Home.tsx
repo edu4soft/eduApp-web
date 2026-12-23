@@ -7,18 +7,20 @@ import Admin from './Admin';
 import Teacher from './Teacher';
 import Reports from './Reports';
 import Setup from './Setup';
+import People from './People';
 
 export default function Home() {
   const [me, setMe] = useState<any>(null);
   const [error, setError] = useState('');
   const [view, setView] = useState<'office' | 'class'>('office');
-  const [section, setSection] = useState<'main' | 'reports' | 'setup'>('main');
+  const [section, setSection] = useState<'main' | 'reports' | 'setup' | 'people'>('main');
 
   useEffect(() => {
     api('/me').then(setMe).catch((e) => setError(e.message));
   }, []);
 
   const staff = me && (me.role === 'school_admin' || me.role === 'bursar');
+  const admin = me?.role === 'school_admin';
 
   return (
     <div>
@@ -32,25 +34,29 @@ export default function Home() {
         <div className="tabs noprint">
           <button className={section === 'main' ? 'on' : ''} onClick={() => setSection('main')}>Home</button>
           <button className={section === 'reports' ? 'on' : ''} onClick={() => setSection('reports')}>Reports</button>
-          {me.role === 'school_admin' && (
-            <button className={section === 'setup' ? 'on' : ''} onClick={() => setSection('setup')}>Setup</button>
+          {admin && (
+            <>
+              <button className={section === 'setup' ? 'on' : ''} onClick={() => setSection('setup')}>Setup</button>
+              <button className={section === 'people' ? 'on' : ''} onClick={() => setSection('people')}>People</button>
+            </>
           )}
         </div>
       )}
       {section === 'reports' && me && <Reports role={me.role} />}
-      {section === 'setup' && me?.role === 'school_admin' && <Setup />}
+      {section === 'setup' && admin && <Setup />}
+      {section === 'people' && admin && <People />}
       {section === 'main' && (
         <>
           {me?.role === 'parent' && <Parent />}
           {me?.role === 'teacher' && <Teacher />}
-          {me?.role === 'school_admin' && (
+          {admin && (
             <div className="tabs">
               <button className={view === 'office' ? 'on' : ''} onClick={() => setView('office')}>Office</button>
               <button className={view === 'class' ? 'on' : ''} onClick={() => setView('class')}>Classroom</button>
             </div>
           )}
           {staff && (view === 'office' || me.role === 'bursar') && <Admin role={me.role} />}
-          {me?.role === 'school_admin' && view === 'class' && <Teacher />}
+          {admin && view === 'class' && <Teacher />}
         </>
       )}
     </div>

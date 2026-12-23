@@ -59,7 +59,6 @@ export default function Admin({ role }: { role: string }) {
     const k = students.find((x) => x.id === id);
     return k ? k.firstName + ' ' + k.lastName : 'Student';
   };
-  const className = (id: string) => classes.find((x) => x.id === id)?.name || '';
 
   async function addStudent(e: FormEvent) {
     e.preventDefault();
